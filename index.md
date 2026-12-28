@@ -1,5 +1,6 @@
 ---
 title: Diego Millerand
+layout: default
 ---
 
 <p>Mechatronics Engineer · Design, Integration &amp; Testing</p>
