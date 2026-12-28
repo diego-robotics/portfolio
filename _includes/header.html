@@ -1,0 +1,10 @@
+<style>
+.portfolio-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; padding-block:1rem; }
+.portfolio-nav a { display:block; padding:.55rem .25rem; text-align:center; border:1px solid #c5d5ee; border-radius:999px; background:#f2f7ff; color:#164584; }
+.portfolio-nav a:hover,.portfolio-nav a:focus-visible { background:#e1edff; }
+</style>
+<header class='site-header'><div class='wrapper'><nav class='portfolio-nav' aria-label='Portfolio sections'>
+  <a href='{{ "/" | relative_url }}#about'>About me</a>
+  <a href='{{ "/" | relative_url }}#projects'>Projects</a>
+  <a href='{{ "/" | relative_url }}#contact'>Contact</a>
+</nav></div></header>
