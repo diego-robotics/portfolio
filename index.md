@@ -14,34 +14,25 @@ title: Diego Millerand
 <h2>Projects</h2>
 
 <style>
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 600px) {
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .project-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .project-grid a { display: block; text-align: center; overflow-wrap: anywhere; }
+  .project-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; margin-bottom: .4rem; }
+  @media (max-width: 600px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
 </style>
 
+{% assign featured = 'BLADECRAWLER|2026-12-24-hexapod.md|hexapod.jpg,CRIMSONBOT|2026-12-24-mars-rover.md|rover.jpg,FACEBOT|2026-12-28-facebot.md|robot.jpg,HYPERCELL|2026-12-28-hypercell.md|cell.png' | split: ',' %}
 <div class="project-grid">
-{% for post in site.categories.projects %}
-<article>
-  <h3>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-  </h3>
-  {% if post.image %}
-  <a href="{{ post.url | relative_url }}"
-     aria-label="View project: {{ post.title | escape }}">
-    <img src="{{ post.image | relative_url }}"
-         alt="{{ post.image_alt | escape }}"
-         loading="lazy"
-         style="display: block; width: 360px; max-width: 100%; height: auto;">
+{% for entry in featured %}
+{% assign project = entry | split: '|' %}
+{% for post in site.posts %}
+{% assign filename = post.path | split: '/' | last %}
+{% if filename == project[1] %}
+  <a href="{{ post.url | relative_url }}">
+    <img src="{{ project[2] | prepend: '/assets/images/' | relative_url }}" alt="">
+    <span>{{ project[0] }}</span>
   </a>
-  {% endif %}
-</article>
+{% break %}
+{% endif %}
+{% endfor %}
 {% endfor %}
 </div>
