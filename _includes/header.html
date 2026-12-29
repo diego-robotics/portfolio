@@ -1,9 +1,13 @@
 <style>
-.portfolio-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; padding-block:1rem; }
-.portfolio-nav a { display:block; padding:.55rem .25rem; text-align:center; border:1px solid #c5d5ee; border-radius:999px; background:#f2f7ff; color:#164584; }
-.portfolio-nav a:hover,.portfolio-nav a:focus-visible { background:#e1edff; }
+html { scroll-padding-top: 5rem; }
+.site-header { position: sticky; top: 0; z-index: 1000; border: 0; border-bottom: 1px solid #e8e8e8; min-height: 0; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); }
+.portfolio-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; padding-block: .75rem; }
+.portfolio-nav a { display: block; padding: .5rem .25rem; text-align: center; border: 1px solid #c5d5ee; border-radius: 999px; background: #f2f7ff; color: #164584; }
+.portfolio-nav a:hover, .portfolio-nav a:focus-visible { background: #e1edff; }
+@media (max-width: 600px) { .portfolio-nav { gap: .35rem; } .portfolio-nav a { padding: .5rem .1rem; font-size: .85rem; } }
 </style>
-<header class='site-header'><div class='wrapper'><nav class='portfolio-nav' aria-label='Portfolio sections'>
+<header class='site-header'><div class='wrapper'><nav class='portfolio-nav' aria-label='Portfolio navigation'>
+  <a href='{{ "/" | relative_url }}'>Home</a>
   <a href='{{ "/" | relative_url }}#about'>About me</a>
   <a href='{{ "/" | relative_url }}#projects'>Projects</a>
   <a href='{{ "/" | relative_url }}#contact'>Contact</a>
