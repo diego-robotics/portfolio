@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Mars Rover — Olympus Rover Trials"
+title: "CRIMSONBOT"
 category: projects
 image: "/assets/images/rover.jpg"
 image_alt: "Red rover prototype on sandy terrain"
